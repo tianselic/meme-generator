@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <title>Meme Generator</title>
+</head>
+<body>
+    <h1>Meme Generator</h1>
+    <form method="post" enctype="multipart/form-data">
+        <p>Slika: <input type="file" name="image" accept="image/*" required></p>
+        <p>Zgornji tekst: <input type="text" name="top"></p>
+        <p>Spodnji tekst: <input type="text" name="bottom"></p>
+        <p><button type="submit">Generiraj meme</button></p>
+    </form>
+    {% if meme %}
+    <h2>Generiran meme</h2>
+    <img src="data:image/png;base64,{{ meme }}" alt="meme" style="max-width: 600px;">
+    {% endif %}
+    <p><small>Teče v Docker kontejnerju: {{ container }}</small></p>
+</body>
+</html>
